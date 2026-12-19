@@ -1,6 +1,7 @@
 # generated artifacts — never commit
 merged/
 backups/
+build/
 *.log
 
 # deps / env
