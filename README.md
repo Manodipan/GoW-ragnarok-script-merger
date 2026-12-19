@@ -1,0 +1,1 @@
+# GoW-ragnarok-script-merger
