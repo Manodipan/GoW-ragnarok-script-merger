@@ -29,4 +29,11 @@ merged result safely.
 mods/          # drop your mods here (folders or .zip/.rar/.7z)
 merged/        # generated merge output (gitignored)
 backups/       # install snapshots (gitignored)
+releases/      # versioned, known-good mod packages
 ```
+
+## Known-good releases
+
+`releases/working-v1/` is the user-tested fallback and must remain unchanged.
+Build and validate each new version in a separate candidate folder; only promote
+it to a new release after testing, never overwriting the known-good snapshot.
