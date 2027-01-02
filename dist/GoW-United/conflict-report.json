@@ -1,0 +1,287 @@
+{
+  "file": "mod/int9/gameart/scripts/characters/heroa00/main.lua",
+  "priority_order": [
+    "God Mode - Infinite Rage",
+    "Infinite Permafrost, Immolation & Maelstrom",
+    "More Powerful Weapons",
+    "God of Realm Shift",
+    "Godkiller Kratos"
+  ],
+  "conflicts": [
+    {
+      "id": "18cc9cd5e7f1",
+      "context": [
+        "local axeBuffed = false",
+        "function OnCreatureUpdate(C)",
+        "  if kratos == nil then",
+        "    kratos = C",
+        "  end"
+      ],
+      "ours": [
+        "  GivePickupIfNotAcquired(C,\"Baldur_StoneMasonBoss\")",
+        "  kratos:MeterSetValue(\"Blood\", 100000)",
+        "  kratos:MeterSetValue(\"Health\", 100000)",
+        "  kratos:MeterSetValue(\"Frost\", 0)",
+        "  kratos:MeterSetValue(\"Burn\", 0)",
+        "  kratos:MeterSetValue(\"Poison\", 0)",
+        "  kratos:MeterSetValue(\"Blind\", 0)",
+        "  kratos:MeterSetValue(\"Daze\", 0)",
+        "  kratos:MeterSetValueOverride(\"Lightning\", 0)",
+        "  kratos:MeterSetValue(\"Bifrost\", 0)",
+        "  game.Interact.EnableTags(\"NotInRageMode\")",
+        "  game.Interact.EnableTags(\"NotInCombat\")"
+      ],
+      "theirs": [
+        "  local currentAnimName = kratos:GetPrimaryAnimationName()",
+        "  if currentAnimName ~= nil and #currentAnimName > 1 then ",
+        "\t  local i = string.find(currentAnimName, \"#\")",
+        "\t  if i then",
+        "\t\tcurrentAnimName = string.sub(currentAnimName, 1, i - 1)",
+        "\t  end",
+        "  end",
+        "  local axeFinishers = {",
+        "\tattAxeLightCombo04Blend = 0.78748,",
+        "\tattAxeSpecialHeavyChopSpin03 = 0.97923,",
+        "\tattAxeHeavy20Trans = 1.0798,",
+        "\tattAxeDelayComboLightOrbitNew03 = 5.65678,",
+        "\tattAxeDelayComboHeavy02 = 2.215",
+        "  }",
+        "  local reset = true",
+        "  if currentAnimName == \"attAxeLightCombo04Blend\" and kratos:GetAnimationTimeByName({Animation = currentAnimName}) < 0.3 then",
+        "\taxeBuffed = C:PickupIsAcquired(\"Effect_AxeCharged\")",
+        "  end",
+        "  if currentAnimName == \"attAxeSpecialHeavyChopSpin03\" and C:PickupIsAcquired(\"Effect_AxeCharged\") == true then",
+        "\tprint(kratos:GetAnimationTimeByName({Animation = currentAnimName}))",
+        "  end",
+        "  for fKey,fValue in pairs(axeFinishers) do",
+        "\tif currentAnimName == fKey then ",
+        "\t\treset = false",
+        "\t\tif kratos:GetAnimationTimeByName({Animation = currentAnimName}) >= fValue and axeBuffed == false then",
+        "\t\t\tkratos:TriggerMoveEvent(\"Perk_TriggerTriangleChargeReplace\")",
+        "\t\t\taxeBuffed = true",
+        "\t\tend",
+        "\tend",
+        "  end",
+        "  if reset then",
+        "\taxeBuffed = false",
+        "  end",
+        "  local spearWeapon = kratos:GetWeapon(\"kWeaponSpear\")",
+        "  if spearWeapon ~= nil then",
+        "\tif C:PickupIsAcquired(\"Spear_ElementalAbsorption_Buff\") == false then",
+        "\t\tlocal randomElement = math.random(1,6)",
+        "\t\tC:PickupAcquire(\"Spear_ElementalAbsorption_Buff\",randomElement-1)",
+        "\t\tspearWeapon:AddMarker(spearWeaponMarkers[randomElement])",
+        "    end",
+        "  end",
+        "  GivePickupIfNotAcquired(C,\"Perk_AxeDelayStancePerk_DLC\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_BladesWhiplashChargeRunic_DLC\") ",
+        "  "
+      ],
+      "base": [
+        "  "
+      ],
+      "ours_mods": [
+        "God Mode - Infinite Rage",
+        "Infinite Permafrost, Immolation & Maelstrom"
+      ],
+      "theirs_mod": "More Powerful Weapons",
+      "resolution": "concat",
+      "kind": "insertion"
+    },
+    {
+      "id": "847fb47f9a81",
+      "context": [
+        "    local blocking = curEntryTable.blocking",
+        "    if blocking ~= ignore then",
+        "      flagsValid = (blocking == has) == isBlocking",
+        "    end",
+        "    local samuraiCSClash = curEntryTable.Samurai_CSClash"
+      ],
+      "ours": [
+        "    if samuraiCSClash ~= ignore then",
+        "      flagsValid = flagsValid and (samuraiCSClash == has) == hasSamurai_CSClashHash",
+        "    end"
+      ],
+      "theirs": [
+        "    if samuraiCSClash ~= ignore then ",
+        "      flagsValid = flagsValid and (samuraiCSClash == has) == hasSamurai_CSClashHash",
+        "    end"
+      ],
+      "base": [
+        "    flagsValid = flagsValid"
+      ],
+      "ours_mods": [
+        "God Mode - Infinite Rage",
+        "Infinite Permafrost, Immolation & Maelstrom"
+      ],
+      "theirs_mod": "More Powerful Weapons",
+      "resolution": "ours",
+      "kind": "replacement"
+    },
+    {
+      "id": "f4a6a569b6d7",
+      "context": [
+        "  isAttacking = C:HasMarker(\"Attacking\")",
+        "  isBlocking = C:CheckDynamicFlag(\"Blocking\")",
+        "  isAiming = C:HasMarker(\"Aiming\")",
+        "  isPlayer = IsPlayer()",
+        "  local player = game.Player.FindPlayer()"
+      ],
+      "ours": [
+        "  pcall(function() -- Infinite Permafrost, Immolation, and Maelstrom",
+        "      C:MeterSetValue(\"MomentumBaseShared\", 1000000)",
+        "      if not C:PickupIsAcquired(\"MomentumAxeMeter\") then",
+        "        C:PickupAcquire(\"MomentumAxeMeter\")",
+        "      end",
+        "      if not C:PickupIsAcquired(\"MomentumBladesMeter\") then",
+        "        C:PickupAcquire(\"MomentumBladesMeter\")",
+        "      end",
+        "      if not C:PickupIsAcquired(\"MomentumSpearMeter\") then",
+        "        C:PickupAcquire(\"MomentumSpearMeter\")",
+        "      end",
+        "  end)"
+      ],
+      "theirs": [
+        "  if kratos:HasMarker(\"Evading\") then --The mod ^^",
+        "  kratos:PickupSetStage(\"Buff_TimeBubble\", 9)",
+        "  end"
+      ],
+      "base": [],
+      "ours_mods": [
+        "God Mode - Infinite Rage",
+        "Infinite Permafrost, Immolation & Maelstrom",
+        "More Powerful Weapons"
+      ],
+      "theirs_mod": "God of Realm Shift",
+      "resolution": "concat",
+      "kind": "insertion"
+    },
+    {
+      "id": "48ef427937d9",
+      "context": [],
+      "ours": [
+        "  pcall(function() -- Infinite Permafrost, Immolation, and Maelstrom",
+        "      C:MeterSetValue(\"MomentumBaseShared\", 1000000)",
+        "      if not C:PickupIsAcquired(\"MomentumAxeMeter\") then",
+        "        C:PickupAcquire(\"MomentumAxeMeter\")",
+        "      end",
+        "      if not C:PickupIsAcquired(\"MomentumBladesMeter\") then",
+        "        C:PickupAcquire(\"MomentumBladesMeter\")",
+        "      end",
+        "      if not C:PickupIsAcquired(\"MomentumSpearMeter\") then",
+        "        C:PickupAcquire(\"MomentumSpearMeter\")",
+        "      end",
+        "  end)",
+        "  if kratos:HasMarker(\"Evading\") then --The mod ^^",
+        "  kratos:PickupSetStage(\"Buff_TimeBubble\", 9)",
+        "  end"
+      ],
+      "theirs": [
+        "  if kratos:HasMarker(\"Parry\") then",
+        "  kratos:PickupSetStage(\"Buff_TimeBubble\", 9)",
+        "  GivePickupIfNotAcquired(C,\"Buff_RageBurst\")",
+        "  end",
+        "  if kratos:HasMarker(\"Blocking\") then",
+        "  C:MeterSetValue(\"MomentumBaseShared\", 100)",
+        "  GivePickupIfNotAcquired(C,\"Buff_ShieldHelheim\")",
+        "  end",
+        "  if kratos:HasMarker(\"Aiming\") then",
+        "  C:MeterSetValue(\"MomentumBaseShared\", 100)",
+        "  GivePickupIfNotAcquired(C,\"Buff_ShieldHelheim\")",
+        "  end",
+        "  if kratos:HasMarker(\"Attacking\") then",
+        "  GivePickupIfNotAcquired(C,\"Perk_AxeDelayStancePerk_DLC\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_BladesWhiplashChargeRunic_DLC\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_OnHit_ExplosionRelicCD\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_OnMomentumBuffActivate_Temporalshift\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_ZeusArmor_Chest\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_ZeusArmor_Wrist\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_ZeusArmor_Waist\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_AresArmor_Chest\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_AresArmor_Limbs\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_CloakArmor_Chest\")",
+        "  GivePickupIfNotAcquired(C,\"Perk_CloakArmor_Limbs\")",
+        "  GivePickupIfNotAcquired(C,\"MuspelheimPreventPlayerDeath\")",
+        "  GivePickupIfNotAcquired(C,\"Buff_ShieldHelheim\")",
+        "  GivePickupIfNotAcquired(C,\"Buff_DoMoreDmgTakeMoreDmg\")",
+        "  C:MeterSetValue(\"MomentumBaseShared\", 100)",
+        "      if not C:PickupIsAcquired(\"MomentumAxeMeter\") then",
+        "        C:PickupAcquire(\"MomentumAxeMeter\")",
+        "      end",
+        "      if not C:PickupIsAcquired(\"MomentumBladesMeter\") then",
+        "        C:PickupAcquire(\"MomentumBladesMeter\")",
+        "      end",
+        "      if not C:PickupIsAcquired(\"MomentumSpearMeter\") then",
+        "        C:PickupAcquire(\"MomentumSpearMeter\")",
+        "      end",
+        "  end",
+        "  local weaponequipped = C.GetCurrentWeapon and C:GetCurrentWeapon() or nil",
+        "    if weaponequipped == \"Axe\" and kratos:HasMarker(\"Attacking\") then",
+        "        GivePickupIfNotAcquired(C,\"Buff_Axe_Musp\")",
+        "\t\tGivePickupIfNotAcquired(C,\"Buff_ValkyrieAxe\")",
+        "\t\tGivePickupIfNotAcquired(C,\"Buff_Axe_NextMelee\")",
+        "\telseif weaponequipped == \"Blades\" and kratos:HasMarker(\"Attacking\") then",
+        "\t\tGivePickupIfNotAcquired(C,\"Buff_Blades_NextMelee\")",
+        "\t\tGivePickupIfNotAcquired(C,\"Buff_Blades_Burn_Perk\")",
+        "\telseif weaponequipped == \"Spear\" and kratos:HasMarker(\"Attacking\") then",
+        "\t\tGivePickupIfNotAcquired(C,\"Buff_Spear_NextMelee\")",
+        "\t\tGivePickupIfNotAcquired(C,\"Buff_TrollsBloodthirst\")",
+        "\tend",
+        "  if components.AnyRageModeIsActive(C) then",
+        "  kratos:PickupSetStage(\"Buff_TimeBubble\", 9)",
+        "  GivePickupIfNotAcquired(C,\"Buff_RageBurst\")",
+        "  GivePickupIfNotAcquired(C,\"Buff_Axe_NextMelee\")",
+        "  GivePickupIfNotAcquired(C,\"Buff_Blades_NextMelee\")",
+        "  GivePickupIfNotAcquired(C,\"Buff_Spear_NextMelee\")",
+        "  end"
+      ],
+      "base": [],
+      "ours_mods": [
+        "God Mode - Infinite Rage",
+        "Infinite Permafrost, Immolation & Maelstrom",
+        "More Powerful Weapons",
+        "God of Realm Shift"
+      ],
+      "theirs_mod": "Godkiller Kratos",
+      "resolution": "concat",
+      "kind": "insertion"
+    }
+  ],
+  "survival": {
+    "156": {
+      "name": "God Mode - Infinite Rage",
+      "edit_lines": 34,
+      "survived": 34,
+      "overridden": []
+    },
+    "233": {
+      "name": "Infinite Permafrost, Immolation & Maelstrom",
+      "edit_lines": 10,
+      "survived": 10,
+      "overridden": []
+    },
+    "132": {
+      "name": "More Powerful Weapons",
+      "edit_lines": 65,
+      "survived": 64,
+      "overridden": [
+        "    if samuraiCSClash ~= ignore then "
+      ]
+    },
+    "232": {
+      "name": "God of Realm Shift",
+      "edit_lines": 3,
+      "survived": 3,
+      "overridden": []
+    },
+    "259": {
+      "name": "Godkiller Kratos",
+      "edit_lines": 46,
+      "survived": 46,
+      "overridden": []
+    }
+  },
+  "base_lines": 4526,
+  "merged_lines": 4658,
+  "syntax": "Lua syntax: OK"
+}

@@ -1,0 +1,17 @@
+# generated artifacts — never commit
+merged/
+backups/
+build/
+*.log
+
+# deps / env
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
